@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Portal</title>
+  <style>
+    body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family: sans-serif; background: #111; color: white; display: flex; justify-content: center; align-items: center; }
+    #lock-screen { text-align: center; }
+    input { padding: 10px; font-size: 16px; border-radius: 5px; border: none; }
+    button { padding: 10px 15px; font-size: 16px; border-radius: 5px; border: none; background: #28a745; color: white; cursor: pointer; }
+    iframe { width: 100vw; height: 100vh; border: none; display: none; }
+  </style>
+</head>
+<body>
+
+  <div id="lock-screen">
+    <h2>Enter Access Code</h2>
+    <input type="password" id="pw" placeholder="Password">
+    <button onclick="unlock()">Unlock</button>
+    <p id="err" style="color: #ff4d4d; display: none;">Incorrect password</p>
+  </div>
+
+  <iframe id="content-frame"></iframe>
+
+  <script>
+    const SECRET = "Jeevan123";
+    const TARGET_URL = "https://storage.googleapis.com/arctic-games/arctic.html";
+
+    function showSite() {
+      document.getElementById("lock-screen").style.display = "none";
+      const frame = document.getElementById("content-frame");
+      frame.src = TARGET_URL;
+      frame.style.display = "block";
+    }
+
+    if (localStorage.getItem("site_unlocked") === "true") {
+      showSite();
+    }
+
+    function unlock() {
+      const input = document.getElementById("pw").value;
+      if (input === SECRET) {
+        localStorage.setItem("site_unlocked", "true");
+        showSite();
+      } else {
+        document.getElementById("err").style.display = "block";
+      }
+    }
+  </script>
+</body>
+</html>
