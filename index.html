@@ -1,50 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
-  <title>Portal</title>
-  <style>
-    body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family: sans-serif; background: #111; color: white; display: flex; justify-content: center; align-items: center; }
-    #lock-screen { text-align: center; }
-    input { padding: 10px; font-size: 16px; border-radius: 5px; border: none; }
-    button { padding: 10px 15px; font-size: 16px; border-radius: 5px; border: none; background: #28a745; color: white; cursor: pointer; }
-    iframe { width: 100vw; height: 100vh; border: none; display: none; }
-  </style>
-</head>
 <body>
-
-  <div id="lock-screen">
+  <div id="lock-screen" style="position:fixed; top:0; left:0; width:100vw; height:100vh; background:#111; color:white; display:flex; flex-direction:column; justify-content:center; align-items:center; z-index:999999; font-family:sans-serif;">
     <h2>Enter Access Code</h2>
-    <input type="password" id="pw" placeholder="Password">
-    <button onclick="unlock()">Unlock</button>
-    <p id="err" style="color: #ff4d4d; display: none;">Incorrect password</p>
+    <div>
+      <input type="password" id="pw" placeholder="Password" style="padding:10px; font-size:16px; border-radius:5px; border:none;">
+      <button onclick="unlock()" style="padding:10px 15px; font-size:16px; border-radius:5px; border:none; background:#28a745; color:white; cursor:pointer;">Unlock</button>
+    </div>
+    <p id="err" style="color:#ff4d4d; display:none;">Incorrect password</p>
   </div>
-
-  <iframe id="content-frame"></iframe>
 
   <script>
     const SECRET = "Jeevan123";
-    const TARGET_URL = "https://storage.googleapis.com/arctic-games/arctic.html";
-
-    function showSite() {
-      document.getElementById("lock-screen").style.display = "none";
-      const frame = document.getElementById("content-frame");
-      frame.src = TARGET_URL;
-      frame.style.display = "block";
-    }
-
     if (localStorage.getItem("site_unlocked") === "true") {
-      showSite();
+      document.getElementById("lock-screen").style.display = "none";
     }
-
     function unlock() {
-      const input = document.getElementById("pw").value;
-      if (input === SECRET) {
+      if (document.getElementById("pw").value === SECRET) {
         localStorage.setItem("site_unlocked", "true");
-        showSite();
+        document.getElementById("lock-screen").style.display = "none";
       } else {
         document.getElementById("err").style.display = "block";
       }
     }
   </script>
+
+  <script>(()=>{const r="arctic-root",n=Date.now(),a=atob("aHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L2doL3NlYWxpZWUxMS9hcmN0aWNAbWFpbi9pbmRleC5odG1sfGh0dHBzOi8vdGVzdGluZ2NmLmpzZGVsaXZyLm5ldC9naC9zZWFsaWVlMTEvYXJjdGljQG1haW4vaW5kZXguaHRtbHxodHRwczovL2djb3JlLmpzZGVsaXZyLm5ldC9naC9zZWFsaWVlMTEvYXJjdGljQG1haW4vaW5kZXguaHRtbHxodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vc2VhbGllZTExL2FyY3RpYy9tYWluL2luZGV4Lmh0bWx8aHR0cHM6Ly9jZG4uc3RhdGljYWxseS5pby9naC9zZWFsaWVlMTEvYXJjdGljQG1haW4vaW5kZXguaHRtbA==").split("|").map(u=>u+"?d="+n),f=document.createElement("iframe");f.allow="fullscreen";f.style.cssText="position:fixed;inset:0;width:100%;height:100%;border:0";document.body.append(f);const g=()=>{const u=a.shift();if(!u){document.body.innerText="Could not load Arctic.";return}fetch(u,{cache:"no-store"}).then(o=>{if(!o.ok)throw 0;return o.text()}).then(h=>{if(!h.includes(r))throw 0;f.srcdoc=h.replace(/<head>/i,'<head><base href="'+new URL(".",u)+'">')}).catch(g)};g()})()</script>
 </body>
 </html>
