@@ -29,6 +29,8 @@
     .portal-card{display:block;padding:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;box-shadow:0 3px 12px #30291f0c}
     .portal-card strong{display:block;font:700 19px Arial,sans-serif;margin-bottom:8px}
     .portal-card span{font:13px/1.5 Arial,sans-serif;color:var(--muted)}
+    .page-section{display:none}
+    .page-section.active{display:block}
     .book-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 16px}
     .book{min-width:0}
     .cover-link{display:block;background:#e9e0d3;border-radius:7px;overflow:hidden;aspect-ratio:2/3;box-shadow:0 3px 10px #30291f14}
@@ -67,7 +69,7 @@
       <h1>Discover something new.</h1>
       <p>A cozy corner for your next great read.</p>
     </section>
-    <section id="browser">
+    <section id="browser" class="page-section">
       <div class="section-heading"><h2>Browser</h2><span>Open the web</span></div>
       <div class="portal-grid">
         <a class="portal-card" href="https://www.google.com/" target="_blank" rel="noopener noreferrer"><strong>🌐 Google</strong><span>Open Google in a new tab.</span></a>
@@ -75,14 +77,14 @@
         <a class="portal-card" href="https://www.wikipedia.org/" target="_blank" rel="noopener noreferrer"><strong>📚 Wikipedia</strong><span>Explore the online encyclopedia.</span></a>
       </div>
     </section>
-    <section id="youtube">
+    <section id="youtube" class="page-section">
       <div class="section-heading"><h2>YouTube</h2><span>Official YouTube links</span></div>
       <div class="portal-grid">
         <a class="portal-card" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><strong>▶ YouTube</strong><span>Open YouTube in a new tab.</span></a>
         <a class="portal-card" href="https://www.youtube.com/feed/subscriptions" target="_blank" rel="noopener noreferrer"><strong>Subscriptions</strong><span>See channels you follow after signing in.</span></a>
       </div>
     </section>
-    <section id="all-books">
+    <section id="all-books" class="page-section active">
       <div class="section-heading"><h2>Books to explore</h2><span>Pick a cover to find book details</span></div>
       <div class="book-grid" id="bookGrid"></div>
       <p class="empty-note" id="loadingNote">Keep scrolling to discover more books.</p>
@@ -140,6 +142,22 @@
     const menuButton=document.getElementById("menuButton"),menu=document.getElementById("menu");
     menuButton.addEventListener("click",()=>{const open=menu.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open))});
     menu.addEventListener("click",e=>{if(e.target.closest("a")){menu.classList.remove("open");menuButton.setAttribute("aria-expanded","false")}});
+    const intro=document.querySelector(".intro");
+    const pageSections=[...document.querySelectorAll(".page-section")];
+    function showSection(id){
+      pageSections.forEach(section=>section.classList.toggle("active",section.id===id));
+      intro.style.display=(id==="all-books")?"block":"none";
+      const selected=document.getElementById(id);
+      if(selected) selected.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+    menu.addEventListener("click",e=>{
+      const link=e.target.closest('a[href^="#"]');
+      if(!link)return;
+      const id=link.getAttribute("href").slice(1);
+      if(id==="browser"||id==="youtube"){e.preventDefault();showSection(id)}
+      else if(id==="home"||id==="all-books"){e.preventDefault();showSection("all-books");if(id==="home")window.scrollTo({top:0,behavior:"smooth"})}
+      else if(id==="fantasy"||id==="mystery"||id==="classics"){showSection("all-books")}
+    });
     document.querySelectorAll('.menu a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{
       const target=a.getAttribute("href");
       if(target==="#fantasy"||target==="#mystery"||target==="#classics"){
