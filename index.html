@@ -1,181 +1,91 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f0e8">
-  <title>The Reading Room</title>
-  <style>
-    :root{color-scheme:light;--paper:#f5f0e8;--ink:#30291f;--muted:#756b5d;--line:#e5dccf;--card:#fffdf9}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
-    .notice{background:var(--ink);color:#fff;text-align:center;padding:10px 16px;font:700 12px/1.2 Arial,sans-serif;letter-spacing:.16em}
-    header{max-width:1180px;margin:auto;padding:25px 24px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .brand{font-size:clamp(25px,4vw,36px);font-weight:700;letter-spacing:-.04em}
-    .menu-wrap{position:relative;font-family:Arial,sans-serif}
-    .menu-button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;width:44px;height:44px;font-size:21px;cursor:pointer}
-    .menu{display:none;position:absolute;right:0;top:52px;z-index:5;min-width:185px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px #30291f20}
-    .menu.open{display:grid}
-    .menu a{padding:11px 12px;color:var(--ink);text-decoration:none;border-radius:8px;font-size:14px}
-    .menu a:hover{background:var(--paper)}
-    main{max-width:1180px;margin:auto;padding:10px 24px 60px}
-    .intro{padding:12px 0 22px}
-    h1{font-size:clamp(28px,4vw,42px);font-weight:500;letter-spacing:-.04em;margin:0 0 8px}
-    .intro p{margin:0;color:var(--muted);font:15px/1.5 Arial,sans-serif}
-    .section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:22px 0 14px}
-    h2{font-size:23px;font-weight:500;margin:0}
-    .section-heading span{color:var(--muted);font:12px Arial,sans-serif}
-    .portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:18px 0 34px}
-    .portal-card{display:block;padding:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;box-shadow:0 3px 12px #30291f0c}
-    .portal-card strong{display:block;font:700 19px Arial,sans-serif;margin-bottom:8px}
-    .portal-card span{font:13px/1.5 Arial,sans-serif;color:var(--muted)}
-    .page-section{display:none}
-    .page-section.active{display:block}
-    .book-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 16px}
-    .book{min-width:0}
-    .cover-link{display:block;background:#e9e0d3;border-radius:7px;overflow:hidden;aspect-ratio:2/3;box-shadow:0 3px 10px #30291f14}
-    .cover-link img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .2s}
-    .cover-link:hover img{transform:scale(1.035)}
-    .cover-fallback{height:100%;display:grid;place-items:center;padding:12px;text-align:center;color:#5b4d3d;font:700 14px/1.3 Arial,sans-serif}
-    .book h3{font:600 13px/1.35 Arial,sans-serif;margin:8px 0 3px}
-    .book p{font:12px/1.4 Arial,sans-serif;color:var(--muted);margin:0}
-    .book a.details{display:inline-block;margin-top:5px;color:#6a5238;font:11px Arial,sans-serif;text-decoration:underline;text-underline-offset:3px}
-    .empty-note{color:var(--muted);font:14px Arial,sans-serif;padding:18px 0}
-    footer{border-top:1px solid var(--line);padding:22px 24px 35px;text-align:center;color:var(--muted);font:12px/1.5 Arial,sans-serif}
-    @media(max-width:850px){.book-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 13px}}
-    @media(max-width:520px){header{padding:20px 16px 12px}main{padding:8px 16px 44px}.book-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 11px}.book h3{font-size:12px}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#8fc0f0">
+<title>Arctic Portal</title>
+<style>
+:root{--blue:#8dbbea;--blue2:#dceafa;--panel:#eaf3fc;--ink:#173852;--muted:#6386a8;--line:#a9ccef;--accent:#3285d8}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#a9d1f7,#78aee2);color:var(--ink);font-family:Arial,sans-serif;min-height:100vh}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 24px 0 112px;background:#d9ebfcaa;border-bottom:1px solid #ffffff80;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.logo{font-size:29px;font-weight:700;letter-spacing:3px}.clock{font-weight:700;font-size:17px}
+.sidebar{position:fixed;z-index:8;left:0;top:0;bottom:0;width:92px;background:#e8f2fcdd;border-right:1px solid #a8c9e8;display:flex;flex-direction:column;align-items:center;padding:15px 8px;gap:7px}
+.mark{font-size:29px;color:var(--accent);margin:4px 0 15px}.nav{width:100%;border:0;background:transparent;color:#4d7194;padding:12px 3px;border-radius:12px;cursor:pointer;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:7px}.nav .ico{font-size:22px}.nav.active,.nav:hover{background:#c9e0f7;color:#1677d2}
+main{margin-left:92px;padding:24px;max-width:1600px}.view{display:none}.view.active{display:block}
+.panel{background:linear-gradient(120deg,#eff6fded,#dceafaed);border:1px solid #ffffffa8;border-radius:18px;box-shadow:0 5px 18px #2c6ba31a;padding:30px}
+.home-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:20px}.hero{min-height:550px}.hero-top{display:flex;justify-content:space-between;align-items:center;gap:16px}.hero h1{font-size:40px;letter-spacing:5px;margin:20px 0 32px}.searchbar{display:flex;gap:10px;background:#c9def2;border:1px solid var(--line);border-radius:15px;padding:8px 10px}.searchbar input{min-width:0;flex:1;border:0;background:transparent;padding:10px;color:var(--ink);font-size:16px;outline:none}.searchbar button,.primary{border:0;background:var(--accent);color:white;border-radius:30px;padding:12px 20px;font-weight:700;cursor:pointer}.hint{margin-top:52px;color:var(--muted);font-size:13px}.quick h3{font-size:12px;letter-spacing:2px;color:#6f9bc2}.quick-link{display:flex;align-items:center;gap:14px;padding:15px;margin:10px 0;border:1px solid var(--line);background:#cfe2f5;border-radius:14px;color:#315f89;text-decoration:none;font-weight:700}.quick-link span:first-child{font-size:22px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}.section-title h1{margin:0;font-size:28px}.sub{color:var(--muted);font-size:13px}.tool-input{max-width:760px;margin:18px 0}.frame-wrap{height:calc(100vh - 250px);min-height:420px;background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}.frame-wrap iframe{width:100%;height:100%;border:0;background:white}.notice{font-size:13px;color:#5d7f9f;line-height:1.5;margin:12px 0}.tiles{display:grid;grid-template-columns:repeat(5,minmax(100px,1fr));gap:24px 18px}.tile{border:0;background:transparent;color:var(--ink);cursor:pointer;text-align:center;font-weight:700}.tile .app-icon{width:70px;height:70px;border-radius:17px;background:#eaf4ff;display:grid;place-items:center;font-size:32px;margin:0 auto 10px;box-shadow:0 2px 8px #2c6ba322}.game-grid{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:18px}.game{background:#eaf3fc;border:1px solid #b4d1ee;border-radius:14px;overflow:hidden;text-align:left;color:var(--ink);cursor:pointer;padding:0}.game .art{height:125px;display:grid;place-items:center;font-size:48px;background:linear-gradient(135deg,#a9d1f7,#dceafa)}.game strong{display:block;padding:13px;font-size:12px;letter-spacing:1px}.video-box{max-width:900px;aspect-ratio:16/9;background:#d0e3f5;border-radius:16px;overflow:hidden}.video-box iframe{width:100%;height:100%;border:0}footer{text-align:center;color:#4f769b;font-size:12px;padding:28px}
+@media(max-width:900px){.home-layout{grid-template-columns:1fr}.hero{min-height:390px}.tiles,.game-grid{grid-template-columns:repeat(3,minmax(90px,1fr))}main{padding:16px}}
+@media(max-width:600px){.sidebar{width:68px}.nav{font-size:9px;padding:10px 1px}.mark{font-size:24px}main{margin-left:68px;padding:12px}header{padding-left:82px;height:60px}.logo{font-size:22px}.panel{padding:18px}.hero h1{font-size:30px}.tiles,.game-grid{grid-template-columns:repeat(2,minmax(90px,1fr))}.frame-wrap{height:65vh;min-height:360px}}
+</style>
 </head>
 <body>
-  <div class="notice">✦ NEW BOOKS EVERY WEEK ✦</div>
-  <header>
-    <div class="brand">The Reading Room</div>
-    <div class="menu-wrap">
-      <button class="menu-button" id="menuButton" aria-label="Open sections menu" aria-expanded="false">▦</button>
-      <nav class="menu" id="menu">
-        <a href="#home">Home</a>
-        <a href="#browser">Browser</a>
-        <a href="#youtube">YouTube</a>
-        <a href="#all-books">Books</a>
-        <a href="#fantasy">Fantasy & adventure</a>
-        <a href="#mystery">Mystery & thrills</a>
-        <a href="#classics">Classics & favorites</a>
-        <a href="#about">About this page</a>
-      </nav>
-    </div>
-  </header>
-  <main id="home">
-    <section class="intro">
-      <h1>Discover something new.</h1>
-      <p>A cozy corner for your next great read.</p>
-    </section>
-    <section id="browser" class="page-section">
-      <div class="section-heading"><h2>Browser</h2><span>Open the web</span></div>
-      <div class="portal-grid">
-        <a class="portal-card" href="https://www.google.com/" target="_blank" rel="noopener noreferrer"><strong>🌐 Google</strong><span>Open Google in a new tab.</span></a>
-        <a class="portal-card" href="https://www.bing.com/" target="_blank" rel="noopener noreferrer"><strong>🔎 Bing</strong><span>Open Bing in a new tab.</span></a>
-        <a class="portal-card" href="https://www.wikipedia.org/" target="_blank" rel="noopener noreferrer"><strong>📚 Wikipedia</strong><span>Explore the online encyclopedia.</span></a>
-      </div>
-    </section>
-    <section id="youtube" class="page-section">
-      <div class="section-heading"><h2>YouTube</h2><span>Official YouTube links</span></div>
-      <div class="portal-grid">
-        <a class="portal-card" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><strong>▶ YouTube</strong><span>Open YouTube in a new tab.</span></a>
-        <a class="portal-card" href="https://www.youtube.com/feed/subscriptions" target="_blank" rel="noopener noreferrer"><strong>Subscriptions</strong><span>See channels you follow after signing in.</span></a>
-      </div>
-    </section>
-    <section id="all-books" class="page-section active">
-      <div class="section-heading"><h2>Books to explore</h2><span>Pick a cover to find book details</span></div>
-      <div class="book-grid" id="bookGrid"></div>
-      <p class="empty-note" id="loadingNote">Keep scrolling to discover more books.</p>
-    </section>
-  </main>
-  <footer id="about">Browser and YouTube links open their official websites. Book covers and book information link to Open Library. School network rules still apply.</footer>
-  <script>
-    const books = [
-      {t:"Harry Potter and the Sorcerer's Stone",a:"J. K. Rowling",isbn:"9780590353427",c:"fantasy"},
-      {t:"The Lightning Thief",a:"Rick Riordan",isbn:"9780786838653",c:"fantasy"},
-      {t:"The Hunger Games",a:"Suzanne Collins",isbn:"9780439023481",c:"mystery"},
-      {t:"Wonder",a:"R. J. Palacio",isbn:"9780375869020",c:"favorites"},
-      {t:"Diary of a Wimpy Kid",a:"Jeff Kinney",isbn:"9780810993136",c:"favorites"},
-      {t:"The Wild Robot",a:"Peter Brown",isbn:"9780316381994",c:"fantasy"},
-      {t:"Holes",a:"Louis Sachar",isbn:"9780440414803",c:"mystery"},
-      {t:"Charlotte's Web",a:"E. B. White",isbn:"9780064400558",c:"classics"},
-      {t:"Matilda",a:"Roald Dahl",isbn:"9780142410370",c:"classics"},
-      {t:"The Hobbit",a:"J. R. R. Tolkien",isbn:"9780547928227",c:"fantasy"},
-      {t:"The Maze Runner",a:"James Dashner",isbn:"9780385737951",c:"mystery"},
-      {t:"The Giver",a:"Lois Lowry",isbn:"9780544336261",c:"classics"},
-      {t:"A Wrinkle in Time",a:"Madeleine L'Engle",isbn:"9780312367541",c:"fantasy"},
-      {t:"The One and Only Ivan",a:"Katherine Applegate",isbn:"9780061992278",c:"favorites"},
-      {t:"Because of Winn-Dixie",a:"Kate DiCamillo",isbn:"9780763680862",c:"favorites"},
-      {t:"The Bad Guys",a:"Aaron Blabey",isbn:"9780545912402",c:"favorites"},
-      {t:"Amulet: The Stonekeeper",a:"Kazu Kibuishi",isbn:"9780439709100",c:"fantasy"},
-      {t:"Dog Man",a:"Dav Pilkey",isbn:"9780545581608",c:"favorites"},
-      {t:"The Crossover",a:"Kwame Alexander",isbn:"9780544107717",c:"favorites"},
-      {t:"The Secret Garden",a:"Frances Hodgson Burnett",isbn:"9780064401883",c:"classics"},
-      {t:"The Phantom Tollbooth",a:"Norton Juster",isbn:"9780394820378",c:"fantasy"},
-      {t:"The Mysterious Benedict Society",a:"Trenton Lee Stewart",isbn:"9780316057776",c:"mystery"},
-      {t:"Bridge to Terabithia",a:"Katherine Paterson",isbn:"9780064401845",c:"classics"},
-      {t:"The Tale of Despereaux",a:"Kate DiCamillo",isbn:"9780763680893",c:"fantasy"}
-    ];
-    const grid=document.getElementById("bookGrid");
-    let shown=0;
-    function addBooks(count=12){
-      const next=books.slice(shown,shown+count);
-      next.forEach(book=>{
-        const card=document.createElement("article");card.className="book";
-        const link=document.createElement("a");link.className="cover-link";link.href="https://openlibrary.org/search?q="+encodeURIComponent(book.t);link.target="_blank";link.rel="noopener noreferrer";link.setAttribute("aria-label","Find "+book.t+" on Open Library");
-        const img=document.createElement("img");img.loading="lazy";img.alt="Cover of "+book.t;img.src="https://covers.openlibrary.org/b/isbn/"+book.isbn+"-M.jpg";
-        img.onerror=()=>{link.innerHTML="";const fallback=document.createElement("div");fallback.className="cover-fallback";fallback.textContent=book.t;link.append(fallback)};
-        link.append(img);
-        const title=document.createElement("h3");title.textContent=book.t;
-        const author=document.createElement("p");author.textContent=book.a;
-        const details=document.createElement("a");details.className="details";details.href="https://openlibrary.org/search?q="+encodeURIComponent(book.t);details.target="_blank";details.rel="noopener noreferrer";details.textContent="Book details ↗";
-        card.append(link,title,author,details);grid.append(card);
-      });
-      shown+=next.length;
-      document.getElementById("loadingNote").textContent=shown<books.length?"Keep scrolling to discover more books.":"You've reached the end of this shelf.";
-    }
-    addBooks();
-    const observer=new IntersectionObserver(entries=>{if(entries[0].isIntersecting&&shown<books.length)addBooks(8)},{rootMargin:"250px"});
-    observer.observe(document.getElementById("loadingNote"));
-    const menuButton=document.getElementById("menuButton"),menu=document.getElementById("menu");
-    menuButton.addEventListener("click",()=>{const open=menu.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open))});
-    menu.addEventListener("click",e=>{if(e.target.closest("a")){menu.classList.remove("open");menuButton.setAttribute("aria-expanded","false")}});
-    const intro=document.querySelector(".intro");
-    const pageSections=[...document.querySelectorAll(".page-section")];
-    function showSection(id){
-      pageSections.forEach(section=>section.classList.toggle("active",section.id===id));
-      intro.style.display=(id==="all-books")?"block":"none";
-      const selected=document.getElementById(id);
-      if(selected) selected.scrollIntoView({behavior:"smooth",block:"start"});
-    }
-    menu.addEventListener("click",e=>{
-      const link=e.target.closest('a[href^="#"]');
-      if(!link)return;
-      const id=link.getAttribute("href").slice(1);
-      if(id==="browser"||id==="youtube"){e.preventDefault();showSection(id)}
-      else if(id==="home"||id==="all-books"){e.preventDefault();showSection("all-books");if(id==="home")window.scrollTo({top:0,behavior:"smooth"})}
-      else if(id==="fantasy"||id==="mystery"||id==="classics"){showSection("all-books")}
-    });
-    document.querySelectorAll('.menu a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{
-      const target=a.getAttribute("href");
-      if(target==="#fantasy"||target==="#mystery"||target==="#classics"){
-        e.preventDefault();
-        const key=target.slice(1);
-        const filtered=books.filter(b=>key==="fantasy"?b.c==="fantasy":key==="mystery"?b.c==="mystery":b.c==="classics");
-        grid.innerHTML="";
-        filtered.forEach(book=>{
-          const card=document.createElement("article");card.className="book";
-          const link=document.createElement("a");link.className="cover-link";link.href="https://openlibrary.org/search?q="+encodeURIComponent(book.t);link.target="_blank";link.rel="noopener noreferrer";
-          const img=document.createElement("img");img.loading="lazy";img.alt="Cover of "+book.t;img.src="https://covers.openlibrary.org/b/isbn/"+book.isbn+"-M.jpg";img.onerror=()=>{const f=document.createElement("div");f.className="cover-fallback";f.textContent=book.t;link.replaceChildren(f)};link.append(img);
-          const title=document.createElement("h3");title.textContent=book.t;const author=document.createElement("p");author.textContent=book.a;card.append(link,title,author);grid.append(card);
-        });
-        document.querySelector(".section-heading h2").textContent=a.textContent;
-        document.getElementById("loadingNote").textContent="Showing books in this section.";
-        document.getElementById("all-books").scrollIntoView({behavior:"smooth"});
-      }
-    }));
-  </script>
-</body>
-</html>
+<aside class="sidebar">
+<div class="mark">❄</div>
+<button class="nav active" data-view="home"><span class="ico">⌂</span>Home</button>
+<button class="nav" data-view="browser"><span class="ico">◎</span>Browser</button>
+<button class="nav" data-view="games"><span class="ico">🎮</span>Games</button>
+<button class="nav" data-view="apps"><span class="ico">▦</span>Apps</button>
+<button class="nav" data-view="youtube"><span class="ico">▶</span>YouTube</button>
+<button class="nav" data-view="settings"><span class="ico">⚙</span>Settings</button>
+</aside>
+<header><div class="logo">❄ ARCTIC</div><div class="clock" id="clock"> </div></header>
+<main>
+<section class="view active" id="home">
+<div class="home-layout">
+<div class="panel hero">
+<div class="hero-top"><div><h1>❄ arctic</h1></div><span class="sub">WELCOME</span></div>
+<form class="searchbar" id="homeSearch"><input id="homeQuery" placeholder="Search the web or enter a link"><button aria-label="Search">➜</button></form>
+<p class="hint">Your portal home</p>
+</div>
+<div class="panel quick"><h3>QUICK LINKS</h3>
+<a class="quick-link" href="https://discord.com/" target="_blank" rel="noopener"><span>💬</span>Discord</a>
+<a class="quick-link" href="https://www.roblox.com/" target="_blank" rel="noopener"><span>⬛</span>Roblox</a>
+<a class="quick-link" href="https://www.tiktok.com/" target="_blank" rel="noopener"><span>♪</span>TikTok</a>
+<a class="quick-link" href="#" data-open="youtube"><span>▶️</span>YouTube</a>
+<a class="quick-link" href="https://www.wikipedia.org/" target="_blank" rel="noopener"><span>📚</span>Wikipedia</a>
+</div>
+</div>
+</section>
+<section class="view" id="browser">
+<div class="panel">
+<div class="section-title"><h1>Browser</h1><span class="sub">Browse sites that allow embedding</span></div>
+<form class="searchbar tool-input" id="browserSearch"><input id="browserQuery" placeholder="Enter a website address or search"><button>Go</button></form>
+<div class="frame-wrap"><iframe id="browserFrame" title="Embedded website" src="about:blank" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="notice">Some websites, including Google, block being displayed inside other websites. This portal cannot bypass those restrictions. If a site refuses to load here, use its official website directly.</p>
+</div>
+</section>
+<section class="view" id="youtube">
+<div class="panel">
+<div class="section-title"><h1>YouTube</h1><span class="sub">Play a YouTube video here</span></div>
+<form class="searchbar tool-input" id="videoForm"><input id="videoQuery" placeholder="Paste a YouTube video link"><button>Play</button></form>
+<div class="video-box"><iframe id="videoFrame" title="YouTube video player" src="about:blank" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" allowfullscreen></iframe></div>
+<p class="notice">YouTube allows individual videos to be embedded. Its full homepage and search page may not load inside another website.</p>
+</div>
+</section>
+<section class="view" id="games"><div class="panel"><div class="section-title"><h1>G@mes</h1><span class="sub">Game links</span></div><div class="game-grid">
+<button class="game" data-url="https://www.coolmathgames.com/"><div class="art">🧩</div><strong>COOLMATH GAMES</strong></button>
+<button class="game" data-url="https://www.chess.com/"><div class="art">♟️</div><strong>CHESS</strong></button>
+<button class="game" data-url="https://www.mathplayground.com/"><div class="art">🔢</div><strong>MATH PLAYGROUND</strong></button>
+<button class="game" data-url="https://www.poki.com/"><div class="art">🎮</div><strong>POKI</strong></button>
+<button class="game" data-url="https://www.nytimes.com/games/wordle/index.html"><div class="art">🔤</div><strong>WORDLE</strong></button>
+</div></div></section>
+<section class="view" id="apps"><div class="panel"><div class="section-title"><h1>Apps</h1><span class="sub">Quick app links</span></div><div class="tiles" id="appTiles"></div></div></section>
+<section class="view" id="settings"><div class="panel"><div class="section-title"><h1>Settings</h1></div><p class="notice">This is a simple portal layout. Website embedding depends on each site's own permissions and browser support.</p><button class="primary" id="reset">Back to Home</button></div></section>
+</main><footer>Arctic-style portal • External websites follow their own access and embedding rules.</footer>
+<script>
+const appList=[["Amazon","🅰️","https://www.amazon.com/"],["Apple Music","🎵","https://music.apple.com/"],["Bing","🔎","https://www.bing.com/"],["Disney+","🏰","https://www.disneyplus.com/"],["DuckDuckGo","🦆","https://duckduckgo.com/"],["GitHub","🐙","https://github.com/"],["Google","🌐","https://www.google.com/"],["Reddit","🟠","https://www.reddit.com/"],["Spotify","🟢","https://open.spotify.com/"],["Twitch","🟣","https://www.twitch.tv/"],["Wikipedia","📚","https://www.wikipedia.org/"],["YouTube","▶️","https://www.youtube.com/"]];
+const appTiles=document.getElementById("appTiles");
+appList.forEach(([name,icon,url])=>{const b=document.createElement("button");b.className="tile";b.innerHTML='<span class="app-icon">'+icon+'</span>'+name;b.addEventListener("click",()=>window.open(url,"_blank","noopener"));appTiles.append(b)});
+function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.view===id));window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));
+document.querySelectorAll("[data-open]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();show(a.dataset.open)}));
+document.querySelectorAll(".game").forEach(b=>b.addEventListener("click",()=>window.open(b.dataset.url,"_blank","noopener")));
+function destination(q){q=q.trim();if(!q)return "";if(/^https?:\/\//i.test(q))return q;if(/^[\w-]+\.[a-z]{2,}/i.test(q))return "https://"+q;return "https://www.google.com/search?q="+encodeURIComponent(q)}
+function openBrowser(q){const url=destination(q);if(!url)return;document.getElementById("browserFrame").src=url;show("browser")}
+document.getElementById("homeSearch").addEventListener("submit",e=>{e.preventDefault();openBrowser(document.getElementById("homeQuery").value)});
+document.getElementById("browserSearch").addEventListener("submit",e=>{e.preventDefault();openBrowser(document.getElementById("browserQuery").value)});
+function videoId(s){try{const u=new URL(s);if(u.hostname.includes("youtu.be"))return u.pathname.slice(1);if(u.hostname.includes("youtube.com"))return u.searchParams.get("v")||u.pathname.split("/").filter(Boolean).pop()}catch(e){}return /^[\w-]{11}$/.test(s)?s:null}
+document.getElementById("videoForm").addEventListener("submit",e=>{e.preventDefault();const id=videoId(document.getElementById("videoQuery").value.trim());if(id)document.getElementById("videoFrame").src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id);else alert("Paste a valid YouTube video link or 11-character video ID.")});
+document.getElementById("reset").addEventListener("click",()=>show("home"));
+function tick(){document.getElementById("clock").textContent=new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit",second:"2-digit"})}tick();setInterval(tick,1000);
+</script>
+</body></html>
