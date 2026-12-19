@@ -25,6 +25,10 @@
     .section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:22px 0 14px}
     h2{font-size:23px;font-weight:500;margin:0}
     .section-heading span{color:var(--muted);font:12px Arial,sans-serif}
+    .portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:18px 0 34px}
+    .portal-card{display:block;padding:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;box-shadow:0 3px 12px #30291f0c}
+    .portal-card strong{display:block;font:700 19px Arial,sans-serif;margin-bottom:8px}
+    .portal-card span{font:13px/1.5 Arial,sans-serif;color:var(--muted)}
     .book-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 16px}
     .book{min-width:0}
     .cover-link{display:block;background:#e9e0d3;border-radius:7px;overflow:hidden;aspect-ratio:2/3;box-shadow:0 3px 10px #30291f14}
@@ -48,7 +52,9 @@
       <button class="menu-button" id="menuButton" aria-label="Open sections menu" aria-expanded="false">▦</button>
       <nav class="menu" id="menu">
         <a href="#home">Home</a>
-        <a href="#all-books">All books</a>
+        <a href="#browser">Browser</a>
+        <a href="#youtube">YouTube</a>
+        <a href="#all-books">Books</a>
         <a href="#fantasy">Fantasy & adventure</a>
         <a href="#mystery">Mystery & thrills</a>
         <a href="#classics">Classics & favorites</a>
@@ -61,13 +67,28 @@
       <h1>Discover something new.</h1>
       <p>A cozy corner for your next great read.</p>
     </section>
+    <section id="browser">
+      <div class="section-heading"><h2>Browser</h2><span>Open the web</span></div>
+      <div class="portal-grid">
+        <a class="portal-card" href="https://www.google.com/" target="_blank" rel="noopener noreferrer"><strong>🌐 Google</strong><span>Open Google in a new tab.</span></a>
+        <a class="portal-card" href="https://www.bing.com/" target="_blank" rel="noopener noreferrer"><strong>🔎 Bing</strong><span>Open Bing in a new tab.</span></a>
+        <a class="portal-card" href="https://www.wikipedia.org/" target="_blank" rel="noopener noreferrer"><strong>📚 Wikipedia</strong><span>Explore the online encyclopedia.</span></a>
+      </div>
+    </section>
+    <section id="youtube">
+      <div class="section-heading"><h2>YouTube</h2><span>Official YouTube links</span></div>
+      <div class="portal-grid">
+        <a class="portal-card" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><strong>▶ YouTube</strong><span>Open YouTube in a new tab.</span></a>
+        <a class="portal-card" href="https://www.youtube.com/feed/subscriptions" target="_blank" rel="noopener noreferrer"><strong>Subscriptions</strong><span>See channels you follow after signing in.</span></a>
+      </div>
+    </section>
     <section id="all-books">
       <div class="section-heading"><h2>Books to explore</h2><span>Pick a cover to find book details</span></div>
       <div class="book-grid" id="bookGrid"></div>
       <p class="empty-note" id="loadingNote">Keep scrolling to discover more books.</p>
     </section>
   </main>
-  <footer id="about">Book covers and book information are linked to Open Library. This page helps you discover books; it does not host full books.</footer>
+  <footer id="about">Browser and YouTube links open their official websites. Book covers and book information link to Open Library. School network rules still apply.</footer>
   <script>
     const books = [
       {t:"Harry Potter and the Sorcerer's Stone",a:"J. K. Rowling",isbn:"9780590353427",c:"fantasy"},
