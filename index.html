@@ -74,7 +74,19 @@ main{margin-left:92px;padding:24px;max-width:1600px}.view{display:none}.view.act
 <script>
 const appList=[["Amazon","🅰️","https://www.amazon.com/"],["Apple Music","🎵","https://music.apple.com/"],["Bing","🔎","https://www.bing.com/"],["Disney+","🏰","https://www.disneyplus.com/"],["DuckDuckGo","🦆","https://duckduckgo.com/"],["GitHub","🐙","https://github.com/"],["Google","🌐","https://www.google.com/"],["Reddit","🟠","https://www.reddit.com/"],["Spotify","🟢","https://open.spotify.com/"],["Twitch","🟣","https://www.twitch.tv/"],["Wikipedia","📚","https://www.wikipedia.org/"],["YouTube","▶️","https://www.youtube.com/"]];
 const appTiles=document.getElementById("appTiles");
-appList.forEach(([name,icon,url])=>{const b=document.createElement("button");b.className="tile";b.innerHTML='<span class="app-icon">'+icon+'</span>'+name;b.addEventListener("click",()=>window.open(url,"_blank","noopener"));appTiles.append(b)});
+appList.forEach(([name,icon,url])=>{
+ const b=document.createElement("button");b.className="tile";
+ b.innerHTML='<span class="app-icon">'+icon+'</span>'+name;
+ b.addEventListener("click",()=>{
+  if(name==="Google"||name==="Bing"||name==="DuckDuckGo"){
+   document.getElementById("browserQuery").value=url;
+   document.getElementById("browserFrame").src=url;
+   show("browser");
+  }else if(name==="YouTube"){show("youtube")}
+  else{window.open(url,"_blank","noopener")}
+ });
+ appTiles.append(b);
+});
 function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.view===id));window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));
 document.querySelectorAll("[data-open]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();show(a.dataset.open)}));
