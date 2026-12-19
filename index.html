@@ -15,7 +15,22 @@ main{margin-left:92px;padding:24px;max-width:1600px}.view{display:none}.view.act
 .home-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:20px}.hero{min-height:550px}.hero-top{display:flex;justify-content:space-between;align-items:center;gap:16px}.hero h1{font-size:40px;letter-spacing:5px;margin:20px 0 32px}.searchbar{display:flex;gap:10px;background:#c9def2;border:1px solid var(--line);border-radius:15px;padding:8px 10px}.searchbar input{min-width:0;flex:1;border:0;background:transparent;padding:10px;color:var(--ink);font-size:16px;outline:none}.searchbar button,.primary{border:0;background:var(--accent);color:white;border-radius:30px;padding:12px 20px;font-weight:700;cursor:pointer}.hint{margin-top:52px;color:var(--muted);font-size:13px}.quick h3{font-size:12px;letter-spacing:2px;color:#6f9bc2}.quick-link{display:flex;align-items:center;gap:14px;padding:15px;margin:10px 0;border:1px solid var(--line);background:#cfe2f5;border-radius:14px;color:#315f89;text-decoration:none;font-weight:700}.quick-link span:first-child{font-size:22px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}.section-title h1{margin:0;font-size:28px}.sub{color:var(--muted);font-size:13px}.tool-input{max-width:760px;margin:18px 0}.frame-wrap{height:calc(100vh - 250px);min-height:420px;background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}.frame-wrap iframe{width:100%;height:100%;border:0;background:white}.notice{font-size:13px;color:#5d7f9f;line-height:1.5;margin:12px 0}.tiles{display:grid;grid-template-columns:repeat(5,minmax(100px,1fr));gap:24px 18px}.tile{border:0;background:transparent;color:var(--ink);cursor:pointer;text-align:center;font-weight:700}.tile .app-icon{width:70px;height:70px;border-radius:17px;background:#eaf4ff;display:grid;place-items:center;font-size:32px;margin:0 auto 10px;box-shadow:0 2px 8px #2c6ba322}.game-grid{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:18px}.game{background:#eaf3fc;border:1px solid #b4d1ee;border-radius:14px;overflow:hidden;text-align:left;color:var(--ink);cursor:pointer;padding:0}.game .art{height:125px;display:grid;place-items:center;font-size:48px;background:linear-gradient(135deg,#a9d1f7,#dceafa)}.game strong{display:block;padding:13px;font-size:12px;letter-spacing:1px}.video-box{max-width:900px;aspect-ratio:16/9;background:#d0e3f5;border-radius:16px;overflow:hidden}.video-box iframe{width:100%;height:100%;border:0}footer{text-align:center;color:#4f769b;font-size:12px;padding:28px}
 @media(max-width:900px){.home-layout{grid-template-columns:1fr}.hero{min-height:390px}.tiles,.game-grid{grid-template-columns:repeat(3,minmax(90px,1fr))}main{padding:16px}}
 @media(max-width:600px){.sidebar{width:68px}.nav{font-size:9px;padding:10px 1px}.mark{font-size:24px}main{margin-left:68px;padding:12px}header{padding-left:82px;height:60px}.logo{font-size:22px}.panel{padding:18px}.hero h1{font-size:30px}.tiles,.game-grid{grid-template-columns:repeat(2,minmax(90px,1fr))}.frame-wrap{height:65vh;min-height:360px}}
-</style>
+.browser-shell{margin:-24px -24px 0;min-height:calc(100vh - 72px);background:#dceafa;display:flex;flex-direction:column;border:1px solid #a9ccef}
+.browser-tabs{height:52px;background:#78aee2;display:flex;align-items:center;padding:5px 12px;gap:10px}
+.browser-tab{height:40px;min-width:220px;max-width:320px;background:#e8f2fc;border:1px solid #a9ccef;border-radius:12px 12px 5px 5px;display:flex;align-items:center;gap:12px;padding:0 14px;color:#315f89;font-size:12px}
+.tab-favicon{width:22px;height:22px;border-radius:6px;background:#c9e0f7;display:grid;place-items:center;color:#3285d8;font-weight:bold}
+.browser-tab button,.new-tab{margin-left:auto;border:0;background:transparent;color:#6689aa;font-size:19px;cursor:pointer}.new-tab{font-size:22px;padding:4px 12px}
+.browser-toolbar{height:66px;background:#e4effb;border-bottom:1px solid #a9ccef;display:flex;align-items:center;gap:5px;padding:8px 14px}
+.browser-control{border:0;background:transparent;color:#52799e;font-size:24px;width:36px;height:40px;border-radius:9px;cursor:pointer}.browser-control:hover{background:#c9e0f7}
+.address-form{height:44px;flex:1;min-width:0;border:1px solid #a9ccef;background:#cfe2f5;border-radius:24px;display:flex;align-items:center;padding:0 14px;gap:12px;color:#7298bc}
+.address-form input{border:0;outline:0;background:transparent;flex:1;min-width:0;color:#254760;font-size:14px}.address-form button{border:0;background:transparent;color:#7298bc;font-size:22px;cursor:pointer}
+.browser-shell .frame-wrap{height:calc(100vh - 210px);min-height:360px;border:0;border-radius:0;flex:1}
+.browser-start{background:#fff;min-height:calc(100vh - 210px);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#385a77;text-align:center}
+.browser-start-logo{font-size:55px;color:#3285d8}.browser-start h2{font-size:25px;margin:10px}.browser-start p{color:#7896b2;font-size:13px}
+.browser-shortcuts{display:flex;gap:12px;margin-top:20px}.browser-shortcuts button{background:#e5f0fb;border:1px solid #bdd5ed;border-radius:22px;padding:12px 20px;color:#315f89;cursor:pointer}
+.browser-footnote{background:#e4effb;color:#7397b8;padding:8px 16px;font-size:11px;text-align:center}
+#browserFrame{display:none}
+@media(max-width:600px){.browser-shell{margin:-12px -12px 0}.browser-tabs{height:48px}.browser-toolbar{height:58px;padding:6px 5px;gap:1px}.browser-control{width:29px;font-size:21px}.browser-tab{min-width:170px}.address-form{padding:0 9px;gap:6px}.address-form input{font-size:12px}}</style>
 </head>
 <body>
 <aside class="sidebar">
@@ -46,11 +61,16 @@ main{margin-left:92px;padding:24px;max-width:1600px}.view{display:none}.view.act
 </div>
 </section>
 <section class="view" id="browser">
-<div class="panel">
-<div class="section-title"><h1>Browser</h1><span class="sub">Browse sites that allow embedding</span></div>
-<form class="searchbar tool-input" id="browserSearch"><input id="browserQuery" placeholder="Enter a website address or search"><button>Go</button></form>
-<div class="frame-wrap"><iframe id="browserFrame" title="Embedded website" src="about:blank" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-<p class="notice">Some websites, including Google, block being displayed inside other websites. This portal cannot bypass those restrictions. If a site refuses to load here, use its official website directly.</p>
+<div class="browser-shell">
+<div class="browser-tabs"><div class="browser-tab"><span class="tab-favicon">✳</span><span id="tabTitle">New tab</span><button type="button" id="closeTab" aria-label="Close tab">×</button></div><button class="new-tab" type="button" id="newTab" aria-label="New tab">＋</button></div>
+<div class="browser-toolbar">
+<button class="browser-control" type="button" id="backBtn" aria-label="Back">‹</button><button class="browser-control" type="button" id="forwardBtn" aria-label="Forward">›</button><button class="browser-control" type="button" id="reloadBtn" aria-label="Reload">⟳</button><button class="browser-control" type="button" id="browserHome" aria-label="Home">⌂</button>
+<form id="browserSearch" class="address-form"><span>⌕</span><input id="browserQuery" placeholder="Search or enter address" autocomplete="off"><button type="button" id="bookmarkBtn" aria-label="Bookmark">☆</button></form>
+<button class="browser-control" type="button" id="browserMenu" aria-label="More options">⋮</button>
+</div>
+<div class="browser-start" id="browserStart"><div class="browser-start-logo">✳</div><h2>Search the web</h2><p>Enter a website address or search term above.</p><div class="browser-shortcuts"><button type="button" data-site="https://www.google.com/">Google</button><button type="button" data-site="https://www.bing.com/">Bing</button><button type="button" data-site="https://www.wikipedia.org/">Wikipedia</button></div></div>
+<div class="frame-wrap"><iframe id="browserFrame" title="Browser page" src="about:blank" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="browser-footnote">Some websites block embedded viewing. This page cannot override those website security settings.</div>
 </div>
 </section>
 <section class="view" id="youtube">
@@ -94,7 +114,17 @@ document.querySelectorAll(".game").forEach(b=>b.addEventListener("click",()=>win
 function destination(q){q=q.trim();if(!q)return "";if(/^https?:\/\//i.test(q))return q;if(/^[\w-]+\.[a-z]{2,}/i.test(q))return "https://"+q;return "https://www.google.com/search?q="+encodeURIComponent(q)}
 function openBrowser(q){const url=destination(q);if(!url)return;document.getElementById("browserFrame").src=url;show("browser")}
 document.getElementById("homeSearch").addEventListener("submit",e=>{e.preventDefault();openBrowser(document.getElementById("homeQuery").value)});
-document.getElementById("browserSearch").addEventListener("submit",e=>{e.preventDefault();openBrowser(document.getElementById("browserQuery").value)});
+function loadBrowserAddress(q){const url=destination(q);if(!url)return;const f=document.getElementById("browserFrame");document.getElementById("browserStart").style.display="none";f.style.display="block";f.src=url;document.getElementById("tabTitle").textContent=q}
+document.getElementById("browserSearch").addEventListener("submit",e=>{e.preventDefault();loadBrowserAddress(document.getElementById("browserQuery").value)});
+document.querySelectorAll("[data-site]").forEach(b=>b.addEventListener("click",()=>{document.getElementById("browserQuery").value=b.dataset.site;loadBrowserAddress(b.dataset.site)}));
+document.getElementById("browserHome").addEventListener("click",()=>{document.getElementById("browserFrame").src="about:blank";document.getElementById("browserFrame").style.display="none";document.getElementById("browserStart").style.display="flex";document.getElementById("browserQuery").value="";document.getElementById("tabTitle").textContent="New tab"});
+document.getElementById("newTab").addEventListener("click",()=>document.getElementById("browserHome").click());
+document.getElementById("closeTab").addEventListener("click",()=>document.getElementById("browserHome").click());
+document.getElementById("reloadBtn").addEventListener("click",()=>{const f=document.getElementById("browserFrame");if(f.src!=="about:blank")f.src=f.src});
+document.getElementById("backBtn").addEventListener("click",()=>{try{document.getElementById("browserFrame").contentWindow.history.back()}catch(e){}});
+document.getElementById("forwardBtn").addEventListener("click",()=>{try{document.getElementById("browserFrame").contentWindow.history.forward()}catch(e){}});
+document.getElementById("bookmarkBtn").addEventListener("click",()=>{const q=document.getElementById("browserQuery").value;if(q)alert("Bookmark: "+q+" (save it in your browser bookmarks)")});
+document.getElementById("browserMenu").addEventListener("click",()=>alert("Browser options: use the address bar to navigate. Some sites block embedded viewing."));
 function videoId(s){try{const u=new URL(s);if(u.hostname.includes("youtu.be"))return u.pathname.slice(1);if(u.hostname.includes("youtube.com"))return u.searchParams.get("v")||u.pathname.split("/").filter(Boolean).pop()}catch(e){}return /^[\w-]{11}$/.test(s)?s:null}
 document.getElementById("videoForm").addEventListener("submit",e=>{e.preventDefault();const id=videoId(document.getElementById("videoQuery").value.trim());if(id)document.getElementById("videoFrame").src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id);else alert("Paste a valid YouTube video link or 11-character video ID.")});
 document.getElementById("reset").addEventListener("click",()=>show("home"));
