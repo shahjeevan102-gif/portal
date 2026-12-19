@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#8fc0f0">
-<title>Arctic Portal</title>
+<title>ChatGPT-style Portal (Unofficial)</title>
 <style>
 :root{--blue:#8dbbea;--blue2:#dceafa;--panel:#eaf3fc;--ink:#173852;--muted:#6386a8;--line:#a9ccef;--accent:#3285d8}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#a9d1f7,#78aee2);color:var(--ink);font-family:Arial,sans-serif;min-height:100vh}
@@ -27,12 +27,12 @@ main{margin-left:92px;padding:24px;max-width:1600px}.view{display:none}.view.act
 <button class="nav" data-view="youtube"><span class="ico">▶</span>YouTube</button>
 <button class="nav" data-view="settings"><span class="ico">⚙</span>Settings</button>
 </aside>
-<header><div class="logo">❄ ARCTIC</div><div class="clock" id="clock"> </div></header>
+<header><div class="logo">✳ ChatGPT</div><div class="clock" id="clock"> </div></header>
 <main>
 <section class="view active" id="home">
 <div class="home-layout">
 <div class="panel hero">
-<div class="hero-top"><div><h1>❄ arctic</h1></div><span class="sub">WELCOME</span></div>
+<div class="hero-top"><div><h1>✳ ChatGPT</h1></div><span class="sub">WELCOME</span></div>
 <form class="searchbar" id="homeSearch"><input id="homeQuery" placeholder="Search the web or enter a link"><button aria-label="Search">➜</button></form>
 <p class="hint">Your portal home</p>
 </div>
@@ -70,7 +70,7 @@ main{margin-left:92px;padding:24px;max-width:1600px}.view{display:none}.view.act
 </div></div></section>
 <section class="view" id="apps"><div class="panel"><div class="section-title"><h1>Apps</h1><span class="sub">Quick app links</span></div><div class="tiles" id="appTiles"></div></div></section>
 <section class="view" id="settings"><div class="panel"><div class="section-title"><h1>Settings</h1></div><p class="notice">This is a simple portal layout. Website embedding depends on each site's own permissions and browser support.</p><button class="primary" id="reset">Back to Home</button></div></section>
-</main><footer>Arctic-style portal • External websites follow their own access and embedding rules.</footer>
+</main><footer>Unofficial ChatGPT-style portal • External websites follow their own access and embedding rules.</footer>
 <script>
 const appList=[["Amazon","🅰️","https://www.amazon.com/"],["Apple Music","🎵","https://music.apple.com/"],["Bing","🔎","https://www.bing.com/"],["Disney+","🏰","https://www.disneyplus.com/"],["DuckDuckGo","🦆","https://duckduckgo.com/"],["GitHub","🐙","https://github.com/"],["Google","🌐","https://www.google.com/"],["Reddit","🟠","https://www.reddit.com/"],["Spotify","🟢","https://open.spotify.com/"],["Twitch","🟣","https://www.twitch.tv/"],["Wikipedia","📚","https://www.wikipedia.org/"],["YouTube","▶️","https://www.youtube.com/"]];
 const appTiles=document.getElementById("appTiles");
