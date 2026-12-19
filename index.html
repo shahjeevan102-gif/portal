@@ -100,7 +100,8 @@ appList.forEach(([name,icon,url])=>{
  b.addEventListener("click",()=>{
   if(name==="Google"||name==="Bing"||name==="DuckDuckGo"){
    document.getElementById("browserQuery").value=url;
-   document.getElementById("browserFrame").src=url;
+   document.getElementById("browserQuery").value=url;
+   loadBrowserAddress(url);
    show("browser");
   }else if(name==="YouTube"){show("youtube")}
   else{window.open(url,"_blank","noopener")}
@@ -112,7 +113,7 @@ document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>show
 document.querySelectorAll("[data-open]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();show(a.dataset.open)}));
 document.querySelectorAll(".game").forEach(b=>b.addEventListener("click",()=>window.open(b.dataset.url,"_blank","noopener")));
 function destination(q){q=q.trim();if(!q)return "";if(/^https?:\/\//i.test(q))return q;if(/^[\w-]+\.[a-z]{2,}/i.test(q))return "https://"+q;return "https://www.google.com/search?q="+encodeURIComponent(q)}
-function openBrowser(q){const url=destination(q);if(!url)return;document.getElementById("browserFrame").src=url;show("browser")}
+function openBrowser(q){const url=destination(q);if(!url)return;document.getElementById("browserQuery").value=q;loadBrowserAddress(q);show("browser")}
 document.getElementById("homeSearch").addEventListener("submit",e=>{e.preventDefault();openBrowser(document.getElementById("homeQuery").value)});
 function loadBrowserAddress(q){const url=destination(q);if(!url)return;const f=document.getElementById("browserFrame");document.getElementById("browserStart").style.display="none";f.style.display="block";f.src=url;document.getElementById("tabTitle").textContent=q}
 document.getElementById("browserSearch").addEventListener("submit",e=>{e.preventDefault();loadBrowserAddress(document.getElementById("browserQuery").value)});
